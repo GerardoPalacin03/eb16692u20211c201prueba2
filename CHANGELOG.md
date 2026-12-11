@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.0.0] - 2026-12-10
+## [1.0.0] - 2026-12-11
 
 ### Added
 - **Shared kernel**: `Energy` value object, `Result`, `ApplicationError`, `AbstractDomainAggregateRoot`, `America/Lima` clock, JPA auditing, snake case and plural naming strategy, global exception handling, i18n (EN/ES) and OpenAPI configuration.
