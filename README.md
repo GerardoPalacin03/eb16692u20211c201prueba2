@@ -14,6 +14,17 @@ reserves energy and occupies the connector; it does not start a physical recharg
 - **NRC:** 16692
 - **Repository:** https://github.com/GerardoPalacin03/eb16692u20211c201prueba2
 
+## Architecture
+
+The application follows **Domain-Driven Design** and a **layered architecture** (`domain`, `application`,
+`infrastructure` and `interfaces`) organized in bounded contexts:
+
+| Bounded context | Purpose |
+|-----------------|---------|
+| `charging` | Two independent aggregates, `ChargingStation` and `ChargingSession`, their commands, queries and the `ChargingSessionCreatedEvent` domain event with its synchronous handler. It also seeds the initial stations |
+| `shared`   | Kernel reused by the other contexts: the `Energy` value object, `Result`, `ApplicationError`, `AbstractDomainAggregateRoot`, auditing, naming strategy, error handling, i18n, clock and OpenAPI configuration |
+
+
 ### Registering a charging session
 
 1. The request is validated (HTTP 400), the station is searched (404) and the reservation is checked: station
